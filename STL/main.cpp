@@ -61,17 +61,17 @@ int main()
         pq.pop();
     }
 
-    vector<int> vec = {10, 20, 15, 5};
-    int sum = std::accumulate(vec.begin(), vec.end(), 0);
+    vector<int> vec1 = {10, 20, 15, 5};
+    int sum = std::accumulate(vec1.begin(), vec1.end(), 0);
     std::cout << "Sum: " << sum << std::endl;
-    std::reverse(vec.begin(), vec.end());
+    std::reverse(vec1.begin(), vec1.end());
     std::cout << "Reversed vector: ";
-    for (const auto &elem : vec) 
+    for (const auto &elem : vec1) 
     {
         std::cout << elem << " ";
     }
 
-    int mul = std::accumulate(vec.begin(), vec.end(), 1, [](int a, int b) { return a * b;});
+    int mul = std::accumulate(vec1.begin(), vec1.end(), 1, [](int a, int b) { return a * b;});
     std::cout << "\nProduct: " << mul << std::endl;
 
     vector<int> vec2 = {1, 2, 3, 4, 5, 10, 12};
