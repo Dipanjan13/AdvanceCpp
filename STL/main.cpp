@@ -12,17 +12,19 @@ int main()
 {
     std::cout << "Hello, World!" << std::endl;
 
-    // int rows = 10;
-    // int cols = 20;
+    int rows = 10;
+    int cols = 20;
 
-    // vector <vector<int>> vec(rows, vector<int>(cols, 1));
+    vector <vector<int>> vec(rows, vector<int>(cols, 1));
 
-    // for (auto &row : vec) {
-    //     for (auto &col : row) {
-    //         std::cout << col << " ";
-    //     }
-    //     std::cout << std::endl;
-    // }
+    for (auto &row : vec) 
+    {
+        for (auto &col : row) 
+        {
+            std::cout << col << " ";
+        }
+        std::cout << std::endl;
+    }
 
     set<int> st;
     st.insert(10);
@@ -30,22 +32,22 @@ int main()
     st.insert(8);
     st.insert(15);
 
-    // for (const auto &elem : st) 
-    // {
-    //     std::cout << elem << " ";
-    // }
-    // std::cout << std::endl;
+    for (const auto &elem : st) 
+    {
+        std::cout << elem << " ";
+    }
+    std::cout << std::endl;
 
     map<string, int> mp;
     mp["Alice"] = 30;
     mp["Bob"] = 25;
     mp.insert({"Charlie", 35});
 
-    // for (const auto &pair : mp) 
-    // {
-    //     std::cout << pair.first << ": " << pair.second << std::endl;
-    // }
-    // return 0;
+    for (const auto &pair : mp) 
+    {
+        std::cout << pair.first << ": " << pair.second << std::endl;
+    }
+    return 0;
 
     priority_queue<int, vector<int>, greater<int>> pq;
     pq.push(10);
@@ -53,11 +55,11 @@ int main()
     pq.push(15);
     pq.push(5);
 
-    // while (!pq.empty()) 
-    // {
-    //     std::cout << pq.top() << " " << std::endl;
-    //     pq.pop();
-    // }
+    while (!pq.empty()) 
+    {
+        std::cout << pq.top() << " " << std::endl;
+        pq.pop();
+    }
 
     vector<int> vec = {10, 20, 15, 5};
     int sum = std::accumulate(vec.begin(), vec.end(), 0);
