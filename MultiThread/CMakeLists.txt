@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(SOURCES
     main.cpp
     threaded_sum.cpp
+    synchronization.cpp
 )
 
 add_executable(multithread ${SOURCES})

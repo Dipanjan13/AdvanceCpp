@@ -4,6 +4,7 @@
 #include <functional>
 #include <chrono>
 #include "threaded_sum.h"
+#include "synchronization.h"
 
 using namespace std;
 
@@ -49,8 +50,8 @@ int main()
     }, 20, "someOtherString");
 
     t1.join();
-    //t2.join();
-    t2.detach();
+    t2.join();
+    //t2.detach(); // detach can be called to detach a thread from the main thread and when it is sure that the caller thread will not be completed 
 
     NewClass abc;
 
@@ -74,22 +75,11 @@ int main()
 
     cout << "Printing from the main thread." << endl;
 
-    const int TOTAL_DATA = 100000000;
-
-    vector<int> vec(TOTAL_DATA, 1);
-
-    auto start = chrono::high_resolution_clock::now();
-    long long res = singleThreadedSum(vec);
-    auto end = chrono::high_resolution_clock::now();
-    chrono::duration<double> time_taken = end - start;
-
-    cout << "Time taken for Single Threaded Sum = " << time_taken.count() << endl;
-
-    start = chrono::high_resolution_clock::now();
-    res = multiThreadedSum(vec);
-    end = chrono::high_resolution_clock::now();
-    time_taken = end - start;
-
-    cout << "Time taken for Multi Threaded Sum = " << time_taken.count() << endl;
+    //singleThread_vs_MultiThread_Sum_Time_Duration_Test();
+    sync_test_01();
+    sync_test_02();
+    sync_test_recursive_03();
+    sync_test_recursive_async_04();
+    sync_test_timed_mutex_05();
     return 0;
 }

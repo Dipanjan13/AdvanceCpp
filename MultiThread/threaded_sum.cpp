@@ -1,5 +1,4 @@
 #include "threaded_sum.h"
-#include <numeric>
 
 long long singleThreadedSum(vector<int> & data)
 {
@@ -42,4 +41,30 @@ long long multiThreadedSum(vector<int> & data)
     }
 
     return final_result;
+}
+
+void singleThread_vs_MultiThread_Sum_Time_Duration_Test()
+{
+    cout << "===========================================================" << endl;
+    cout << __func__ << " Started." << endl;
+    
+    const int TOTAL_DATA = 100000000;
+
+    vector<int> vec(TOTAL_DATA, 1);
+
+    auto start = chrono::high_resolution_clock::now();
+    long long res = singleThreadedSum(vec);
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double> time_taken = end - start;
+
+    cout << "Time taken for Single Threaded Sum = " << time_taken.count() << endl;
+
+    start = chrono::high_resolution_clock::now();
+    res = multiThreadedSum(vec);
+    end = chrono::high_resolution_clock::now();
+    time_taken = end - start;
+
+    cout << "Time taken for Multi Threaded Sum = " << time_taken.count() << endl;
+    cout << __func__ << " End." << endl;
+    cout << "===========================================================" << endl;
 }
